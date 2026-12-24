@@ -22,3 +22,31 @@ function divide(a,b){
         return a/b;
     }
 }
+
+let numA;
+let numB;
+let operater;
+
+function selectOperation(a, b, operator){
+    switch (operator) {
+        case "+":
+            add(a,b);
+            break;
+
+        case "-":
+            subtract(a,b);
+            break;
+
+        case "*":
+            multiply(a,b);
+            break;
+
+        case "/":
+            divide(a,b);
+            break;
+
+        default:
+            break;
+    }
+
+}
