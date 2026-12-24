@@ -23,11 +23,12 @@ function divide(a,b){
     }
 }
 
+//display nums
 let numA;
 let numB;
 let operater;
 
-function selectOperation(a, b, operator){
+function operate(a, b, operator){
     switch (operator) {
         case "+":
             add(a,b);
