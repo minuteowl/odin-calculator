@@ -4,6 +4,7 @@ let a = {display: "", input: null};
 let b = {display: "", input: null};
 let op = {display: "", input: null};
 let aSelected = true;
+let decimalUsed = false;
 
 //BASIC CALCULATION FUNCTIONS
 
@@ -99,9 +100,21 @@ document.addEventListener("click", e => {
     let target = e.target;
     switch(true){
     case target.matches(".digit"):
+        let entry = "";
 // Digits only involve typing phase
-        let digit = target.id.slice(1);
-        aSelected ? (a.display += digit) : (b.display += digit);
+        if(target.id == "decimal"){
+          /*check if decimal has been hit before--making sure to reset value when
+          aSelected's state changes*/
+          if(!decimalUsed){
+            entry = "."
+            decimalUsed = true;
+          }else{
+            alert('Decimal used')
+            break;
+          }
+        }else{ entry = target.id.slice(1); }
+
+        aSelected ? (a.display += entry) : (b.display += entry);
         updateNumDisplay();    
         break;
 
@@ -129,6 +142,7 @@ to the operator display value
             }
         }
         aSelected = false;
+        decimalUsed = false;
         op.display = target.textContent;
         op.input = target.id;
         updateNumDisplay();

@@ -26,9 +26,9 @@ Here are some use cases (expectations about your project):
     
 6. [x] Make the calculator work! You’ll need to store the first and second numbers input by the user and then operate() on them when the user presses the = button, according to the operator that was selected between the numbers.
     
-    *   You should already have the code that can populate the display, so once operate has been called, update the display with the result of the operation.
+    * [x] You should already have the code that can populate the display, so once operate has been called, update the display with the result of the operation.
         
-    *   This is the hardest part of the project. You need to figure out how to store all the values and call the operate function with them. Don’t feel bad if it takes you a while to figure out the logic.
+    * [x] This is the hardest part of the project. You need to figure out how to store all the values and call the operate function with them. Don’t feel bad if it takes you a while to figure out the logic.
         
 7.  Gotchas: watch out for and fix these bugs if they show up in your code:
     
@@ -49,7 +49,7 @@ Here are some use cases (expectations about your project):
         
         *   To see what this looks like in action, feel free to input the equation we just explained 12 + 7 - 1 = into this [online calculator](https://www.calculatorsoup.com/calculators/math/basic.php).
             
-    *   You should round answers with long decimals so that they don’t overflow the display.
+    *   [x] You should round answers with long decimals so that they don’t overflow the display.
         
     *   [x] Pressing = before entering all of the numbers or an operator could cause problems!
         
