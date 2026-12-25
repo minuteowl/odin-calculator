@@ -76,8 +76,19 @@ document.addEventListener("click", e => {
 
 
     case target.matches("#equals"):
-        operate(a.operationValue,b.operationValue,operator.operationValue);
-        currentDisplay.textContent = result;
+        if(a.operationValue && b.operationValue && operator.operationValue){
+            operate(a.operationValue,b.operationValue,operator.operationValue);
+            a.operationValue = result;
+            a.displayValue = +(+a.operationValue);
+            b.displayValue = "";
+            b.operationValue = null;
+            operator.displayValue = "";
+            operator.operationValue = null;
+        }else{
+            alert("invalid operation!")
+        }
+        updateNumDisplay();
+
 
     default:
         break;
