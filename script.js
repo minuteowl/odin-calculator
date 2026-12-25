@@ -38,14 +38,17 @@ function divide(a,b){
 }
 
 
+// HELPER FUNCTIONS
 
 function solveProblem(){
     a.input = +a.display;
     b.input = +b.display;
+    //op input is set right in eventListener because it acceses target's text content
 
     operate(a.input,b.input,op.input);
     clearValues();
 }
+
 
 function clearValues(){
     a.display = "";
@@ -54,96 +57,7 @@ function clearValues(){
     aSelected = "true";
 }
 
-// EVENT LISTENERS
 
-document.addEventListener("click", e => {
-    let target = e.target;
-    switch(true){
-    case target.matches(".digit"):
-        // Digits only involve typing phase
-        let digit = target.id.slice(1);
-        aSelected ? (a.display += digit) : (b.display += digit);
-        updateNumDisplay();
-    
-        break;
-
-
-    case target.matches(".operator"):
-        /*
-         Operators involves typing phase, with possibility of solving phase
-         1. as soon as an operator is hit, it unselects a as the digit entry
-         2. Solving phase is triggered if the operator is pressed when there's
-         already an operator Value saved, along with an a and b. If missing either
-         a or b, user will be alerted to enter another number.
-         3. regardless of whether or not a solve happens first (which will then
-         clear the operator), entering an operator at a VALID time will add it
-         to the operator display value
-         */
-        if(op.display){
-            //evaluate if a solve is possible
-            if(a.display && b.display){
-                solveProblem();
-                a.display = result;
-                updateNumDisplay();
-
-            } else {
-                alert("must enter another number");
-                break;
-            }
-        }
-        aSelected = false;
-        op.display = target.textContent;
-        op.input = target.id;
-        updateNumDisplay();
-
-        break;
-
-
-    case target.matches("#equals"):
-        if(a.display && b.display && op.display){
-            solveProblem();
-            a.display = result;
-        }else{
-            alert("invalid operation!")
-        }
-        updateNumDisplay();
-
-        break;
-        
-    default:
-        break;
-    }
-
-
-})
-
-// EVENT FUNCTIONS
-
-// helper function
-/*
-function updateNumber(input){
-    //check if numA can take any more numbers
-    if (aSelected == true){
-        a.displayValue += input;
-        a.operationValue = +a.displayValue;
-    } else {
-        b.displayValue += input;
-        b.operationValue = +b.displayValue;
-    }
-
-}
-*/
-
-// DOM manipulation
-let currentDisplay = document.querySelector("#current");
-//let previousDisplay = document.querySelector("#previous");
-
-function updateNumDisplay(){
-    currentDisplay.textContent = `${a.display} ${op.display} ${b.display}`;
-}
-
-
-// operation caller
 function operate(a, b, operator){
     console.log(a, b, operator)
     switch (operator) {
@@ -168,3 +82,75 @@ function operate(a, b, operator){
     }
 
 }
+
+
+// EVENT LISTENERS
+
+document.addEventListener("click", e => {
+    let target = e.target;
+    switch(true){
+    case target.matches(".digit"):
+// Digits only involve typing phase
+        let digit = target.id.slice(1);
+        aSelected ? (a.display += digit) : (b.display += digit);
+        updateNumDisplay();    
+        break;
+
+/*
+Operators involves typing phase, with possibility of solving phase
+1. as soon as an operator is hit, it unselects a as the digit entry
+2. Solving phase is triggered if the operator is pressed when there's
+already an operator Value saved, along with an a and b. If missing either
+a or b, user will be alerted to enter another number and event will break
+3. regardless of whether or not a solve happens first (which will then
+clear the operator), entering an operator at a VALID time will add it
+to the operator display value
+*/
+    case target.matches(".operator"):
+        if(op.display){
+            //evaluate if a solve is possible
+            if(a.display && b.display){
+                solveProblem();
+                a.display = result;
+                updateNumDisplay();
+
+            } else {
+                alert("must enter another number");
+                break;
+            }
+        }
+        aSelected = false;
+        op.display = target.textContent;
+        op.input = target.id;
+        updateNumDisplay();
+        break;
+
+// equals should only solve the problem when all conditions are met, and then
+// clear all values when done, to make way for a fresh new problem
+    case target.matches("#equals"):
+        if(a.display && b.display && op.display){
+            solveProblem();
+            a.display = result;
+        }else{
+            alert("invalid operation!")
+            break;
+        }
+        updateNumDisplay()
+        clearValues()       
+        break;
+
+    default:
+        break;
+    }
+
+})
+
+
+// DOM MANIPULATION
+let currentDisplay = document.querySelector("#current");
+
+function updateNumDisplay(){
+    currentDisplay.textContent = `${a.display} ${op.display} ${b.display}`;
+}
+
+
