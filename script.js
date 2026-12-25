@@ -49,15 +49,31 @@ document.addEventListener("click", e => {
         updateNumDisplay();
     
         break;
+
+
     case target.matches(".operator"):
         aSelected = false;
+        if(operator.operationValue){
+            console.log("there's already a value");
+            if(a.operationValue && b.operationValue){
+                operate(a.operationValue,b.operationValue,operator.operationValue);
+                a.operationValue = result;
+                a.displayValue = +(+a.operationValue);
+                b.displayValue = "";
+                b.operationValue = null;
 
+                updateNumDisplay();
 
+            } else {
+                alert("must enter another number")
+            }
+        }
         operator.displayValue = target.textContent;
         operator.operationValue = target.id;
         updateNumDisplay();
 
         break;
+
 
     case target.matches("#equals"):
         operate(a.operationValue,b.operationValue,operator.operationValue);
