@@ -1,8 +1,8 @@
 //global variables
 let result = null;
-let a = {displayValue: "", operationValue: null};
-let b = {displayValue: "", operationValue: null};
-let operator = {displayValue: "", operationValue: null};
+let a = {display: "", input: null};
+let b = {display: "", input: null};
+let op = {display: "", input: null};
 let aSelected = true;
 
 //BASIC CALCULATION FUNCTIONS
@@ -38,59 +38,78 @@ function divide(a,b){
 }
 
 
+
+function solveProblem(){
+    a.input = +a.display;
+    b.input = +b.display;
+
+    operate(a.input,b.input,op.input);
+    clearValues();
+}
+
+function clearValues(){
+    a.display = "";
+    b.display = "";
+    op.display = "";
+    aSelected = "true";
+}
+
 // EVENT LISTENERS
 
 document.addEventListener("click", e => {
     let target = e.target;
     switch(true){
     case target.matches(".digit"):
+        // Digits only involve typing phase
         let digit = target.id.slice(1);
-        updateNumber(digit);
+        aSelected ? (a.display += digit) : (b.display += digit);
         updateNumDisplay();
     
         break;
 
 
     case target.matches(".operator"):
-        aSelected = false;
-        
-        if(operator.operationValue){
-            console.log("there's already a value");
-            if(a.operationValue && b.operationValue){
-                operate(a.operationValue,b.operationValue,operator.operationValue);
-                a.operationValue = result;
-                a.displayValue = +(+a.operationValue);
-                b.displayValue = "";
-                b.operationValue = null;
-
+        /*
+         Operators involves typing phase, with possibility of solving phase
+         1. as soon as an operator is hit, it unselects a as the digit entry
+         2. Solving phase is triggered if the operator is pressed when there's
+         already an operator Value saved, along with an a and b. If missing either
+         a or b, user will be alerted to enter another number.
+         3. regardless of whether or not a solve happens first (which will then
+         clear the operator), entering an operator at a VALID time will add it
+         to the operator display value
+         */
+        if(op.display){
+            //evaluate if a solve is possible
+            if(a.display && b.display){
+                solveProblem();
+                a.display = result;
                 updateNumDisplay();
 
             } else {
-                alert("must enter another number")
+                alert("must enter another number");
+                break;
             }
         }
-        operator.displayValue = target.textContent;
-        operator.operationValue = target.id;
+        aSelected = false;
+        op.display = target.textContent;
+        op.input = target.id;
         updateNumDisplay();
 
         break;
 
 
     case target.matches("#equals"):
-        if(a.operationValue && b.operationValue && operator.operationValue){
-            operate(a.operationValue,b.operationValue,operator.operationValue);
-            a.operationValue = result;
-            a.displayValue = +(+a.operationValue);
-            b.displayValue = "";
-            b.operationValue = null;
-            operator.displayValue = "";
-            operator.operationValue = null;
+        if(a.display && b.display && op.display){
+            solveProblem();
+            a.display = result;
         }else{
             alert("invalid operation!")
         }
         updateNumDisplay();
 
-
+        break;
+        
     default:
         break;
     }
@@ -101,6 +120,7 @@ document.addEventListener("click", e => {
 // EVENT FUNCTIONS
 
 // helper function
+/*
 function updateNumber(input){
     //check if numA can take any more numbers
     if (aSelected == true){
@@ -112,14 +132,14 @@ function updateNumber(input){
     }
 
 }
-
+*/
 
 // DOM manipulation
 let currentDisplay = document.querySelector("#current");
 //let previousDisplay = document.querySelector("#previous");
 
 function updateNumDisplay(){
-    currentDisplay.textContent = `${a.displayValue} ${operator.displayValue} ${b.displayValue}`;
+    currentDisplay.textContent = `${a.display} ${op.display} ${b.display}`;
 }
 
 
