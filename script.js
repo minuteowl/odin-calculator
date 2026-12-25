@@ -78,8 +78,6 @@ function operate(a, b, operator){
 }
 
 
-
-
 function solveProblem(){
     a.input = +a.display;
     b.input = +b.display;
@@ -125,13 +123,17 @@ document.addEventListener("click", e => {
 
 /*
 Operators involves typing phase, with possibility of solving phase
-1. as soon as an operator is hit, it unselects a as the digit entry
+1. as soon as an operator is hit, it unselects 'a' as the digit entry
 2. Solving phase is triggered if the operator is pressed when there's
-already an operator Value saved, along with an a and b. If missing either
-a or b, user will be alerted to enter another number and event will break
+already an operator Value saved, along with an 'a' and 'b' value. If missing
+either value, user will be alerted to enter another number and event will break
 3. regardless of whether or not a solve happens first (which will then
 clear the operator), entering an operator at a VALID time will add it
 to the operator display value
+4. if operator is pressed after pressing equals button, it's starting where all 
+of the display values have been cleared (but the previous result is still in display.
+if there is no display value for operator, check first if there's a display value
+for a. If there's none, then ask for that first and break
 */
     case target.matches(".operator"):
         if(op.display){
@@ -141,8 +143,13 @@ to the operator display value
                 a.display = result.display;
                 updateNumDisplay();
 
-            } else {
-                alert("must enter another number");
+            }else {
+                alert("Must enter a second number to perform operation");
+                break;
+            }
+        }else{
+            if(!a.display){
+                alert("Must enter a number first to perform a new operation");
                 break;
             }
         }
