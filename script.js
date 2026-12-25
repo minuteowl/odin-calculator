@@ -1,39 +1,42 @@
-//BASIC CALCULATION FUNCTIONS
+//global variables
 let result = null;
+let a = {displayValue: "", operationValue: null};
+let b = {displayValue: "", operationValue: null};
+let operator = {displayValue: "", operationValue: null};
+let aSelected = true;
+
+//BASIC CALCULATION FUNCTIONS
+
 //addition function
 function add(a,b){
     result = a + b;
     return result;
-
 }
 
 //subtraction function
 function subtract(a,b){
-    return a - b;
+    result = a - b;
+    return result;
 }
 
 //multiplication function
 function multiply(a,b){
-    return a * b;
+    result = a * b;
+    return result;
 }
 
 //division function
 function divide(a,b){
 
     if(b == 0){
-        return "Cannot divide by zero!";
+        result = "Cannot divide by zero!";
     }
     else{
-        return a/b;
+        result =  a/b;
     }
+    return result;
 }
 
-
-// number objects
-let a = {displayValue: "", operationValue: null};
-let b = {displayValue: "", operationValue: null};
-let operator = {displayValue: "", operationValue: null};
-let aSelected = true;
 
 // EVENT LISTENERS
 
@@ -48,6 +51,8 @@ document.addEventListener("click", e => {
         break;
     case target.matches(".operator"):
         aSelected = false;
+
+
         operator.displayValue = target.textContent;
         operator.operationValue = target.id;
         updateNumDisplay();
@@ -56,7 +61,7 @@ document.addEventListener("click", e => {
 
     case target.matches("#equals"):
         operate(a.operationValue,b.operationValue,operator.operationValue);
-        currentDisplay.textContent = result.toString();
+        currentDisplay.textContent = result;
 
     default:
         break;
@@ -92,6 +97,7 @@ function updateNumDisplay(){
 
 // operation caller
 function operate(a, b, operator){
+    console.log(a, b, operator)
     switch (operator) {
         case "add":
             add(a,b);
@@ -114,5 +120,3 @@ function operate(a, b, operator){
     }
 
 }
-
-
