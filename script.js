@@ -6,26 +6,31 @@ let op = {display: "", input: null};
 let aSelected = true;
 let decimalUsed = false;
 
+function roundResult(result,decimalPlaces){
+    let roundingFactor = 10 ** decimalPlaces;
+    return result = Math.round((result + Number.EPSILON) * roundingFactor) / roundingFactor;
+}
+
 //BASIC CALCULATION FUNCTIONS
 
 //addition function
 function add(a,b){
     result.output = a + b;
-    result.display = (result.output).toFixed(8);
+    result.display = roundResult(result.output, 8).toString();
     return result.display;
 }
 
 //subtraction function
 function subtract(a,b){
     result.output = a - b;
-    result.display = (result.output).toFixed(8);
+    result.display = roundResult(result.output, 8).toString();
     return result.display;
 }
 
 //multiplication function
 function multiply(a,b){
     result.output = a * b;
-    result.display = (result.output).toFixed(8);
+    result.display = roundResult(result.output, 8).toString();
     return result.display;
 
 }
@@ -39,7 +44,7 @@ function divide(a,b){
     }
     else{
         result.output =  a/b;
-        result.display = (result.output).toFixed(8);
+        result.display = roundResult(result.output, 8).toString();
     }
     return result.display;
 }
