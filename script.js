@@ -1,8 +1,10 @@
 //BASIC CALCULATION FUNCTIONS
-
+let result = null;
 //addition function
 function add(a,b){
-    return a + b;
+    result = a + b;
+    return result;
+
 }
 
 //subtraction function
@@ -17,21 +19,21 @@ function multiply(a,b){
 
 //division function
 function divide(a,b){
-    return a/b;
-    /*if b == 0{
+
+    if(b == 0){
         return "Cannot divide by zero!";
     }
     else{
         return a/b;
-    }*/
+    }
 }
 
 
 // number objects
-let a = {displayValue: "", updateable: true, operationValue: null};
-let b = {displayValue: "", updateable: true, operationValue: null};
-let operator = {displayValue: "", updateable: true, operationValue: null};
-
+let a = {displayValue: "", operationValue: null};
+let b = {displayValue: "", operationValue: null};
+let operator = {displayValue: "", operationValue: null};
+let aSelected = true;
 
 // EVENT LISTENERS
 
@@ -45,17 +47,22 @@ document.addEventListener("click", e => {
     
         break;
     case target.matches(".operator"):
-        a.updateable = false;
+        aSelected = false;
         operator.displayValue = target.textContent;
         operator.operationValue = target.id;
         updateNumDisplay();
 
         break;
-    case target.matches(".deletor"):
 
-        console.log(target.id);
+    case target.matches("#equals"):
+        operate(a.operationValue,b.operationValue,operator.operationValue);
+        currentDisplay.textContent = result.toString();
+
+    default:
         break;
     }
+
+
 })
 
 // EVENT FUNCTIONS
@@ -63,7 +70,7 @@ document.addEventListener("click", e => {
 // helper function
 function updateNumber(input){
     //check if numA can take any more numbers
-    if (a.updateable == true){
+    if (aSelected == true){
         a.displayValue += input;
         a.operationValue = +a.displayValue;
     } else {
