@@ -53,6 +53,7 @@ document.addEventListener("click", e => {
 
     case target.matches(".operator"):
         aSelected = false;
+        
         if(operator.operationValue){
             console.log("there's already a value");
             if(a.operationValue && b.operationValue){

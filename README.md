@@ -22,9 +22,9 @@ Here are some use cases (expectations about your project):
         
     *   Add a “clear” button.
         
-5.  Create the functions that update one of your number variables when the calculator’s digit buttons are clicked. Your calculator’s display should also update to reflect the value of that number variable.
+5. [x] Create the functions that update one of your number variables when the calculator’s digit buttons are clicked. Your calculator’s display should also update to reflect the value of that number variable.
     
-6.  Make the calculator work! You’ll need to store the first and second numbers input by the user and then operate() on them when the user presses the = button, according to the operator that was selected between the numbers.
+6. [x] Make the calculator work! You’ll need to store the first and second numbers input by the user and then operate() on them when the user presses the = button, according to the operator that was selected between the numbers.
     
     *   You should already have the code that can populate the display, so once operate has been called, update the display with the result of the operation.
         
@@ -32,7 +32,7 @@ Here are some use cases (expectations about your project):
         
 7.  Gotchas: watch out for and fix these bugs if they show up in your code:
     
-    *   **Your calculator should not evaluate more than a single pair of numbers at a time.** For example, this is how your calculator should function:
+    * [x]   **Your calculator should not evaluate more than a single pair of numbers at a time.** For example, this is how your calculator should function:
         
         1.  Enter a number (12).
             
@@ -51,11 +51,11 @@ Here are some use cases (expectations about your project):
             
     *   You should round answers with long decimals so that they don’t overflow the display.
         
-    *   Pressing = before entering all of the numbers or an operator could cause problems!
+    *   [x] Pressing = before entering all of the numbers or an operator could cause problems!
         
     *   Pressing “clear” should wipe out any existing data. Make sure the user is really starting fresh after pressing “clear”.
         
-    *   Display a snarky error message if the user tries to divide by 0… and don’t let it crash your calculator!
+    *   [x] Display a snarky error message if the user tries to divide by 0… and don’t let it crash your calculator!
         
     *   Make sure that your calculator only runs an operation when supplied with two numbers and an operator by the user. Example: you enter a number (2), followed by an operator button (+). You press the operator button (+) a second consecutive time. Your calculator should not evaluate this as (2 + 2) and should not display the result (4). If consecutive operator buttons are pressed, your calculator should not run any evaluations, it should only take the last operator entered to be used for the next operation.
         
