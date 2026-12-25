@@ -1,5 +1,5 @@
 //global variables
-let result = null;
+let result = {display: "", output: null}
 let a = {display: "", input: null};
 let b = {display: "", input: null};
 let op = {display: "", input: null};
@@ -9,54 +9,42 @@ let aSelected = true;
 
 //addition function
 function add(a,b){
-    result = a + b;
-    return result;
+    result.output = a + b;
+    result.display = (result.output).toFixed(8);
+    return result.display;
 }
 
 //subtraction function
 function subtract(a,b){
-    result = a - b;
-    return result;
+    result.output = a - b;
+    result.display = (result.output).toFixed(8);
+    return result.display;
 }
 
 //multiplication function
 function multiply(a,b){
-    result = a * b;
-    return result;
+    result.output = a * b;
+    result.display = (result.output).toFixed(8);
+    return result.display;
+
 }
 
 //division function
 function divide(a,b){
 
     if(b == 0){
-        result = "Cannot divide by zero!";
+        alert("Cannot divide by zero!");
+        return;
     }
     else{
-        result =  a/b;
+        result.output =  a/b;
+        result.display = (result.output).toFixed(8);
     }
-    return result;
+    return result.display;
 }
 
 
 // HELPER FUNCTIONS
-
-function solveProblem(){
-    a.input = +a.display;
-    b.input = +b.display;
-    //op input is set right in eventListener because it acceses target's text content
-
-    operate(a.input,b.input,op.input);
-    clearValues();
-}
-
-
-function clearValues(){
-    a.display = "";
-    b.display = "";
-    op.display = "";
-    aSelected = "true";
-}
-
 
 function operate(a, b, operator){
     console.log(a, b, operator)
@@ -82,6 +70,27 @@ function operate(a, b, operator){
     }
 
 }
+
+
+
+
+function solveProblem(){
+    a.input = +a.display;
+    b.input = +b.display;
+    //op input is set right in eventListener because it acceses target's text content
+
+    operate(a.input,b.input,op.input);
+    clearValues();
+}
+
+
+function clearValues(){
+    a.display = "";
+    b.display = "";
+    op.display = "";
+    aSelected = "true";
+}
+
 
 
 // EVENT LISTENERS
@@ -111,7 +120,7 @@ to the operator display value
             //evaluate if a solve is possible
             if(a.display && b.display){
                 solveProblem();
-                a.display = result;
+                a.display = result.display;
                 updateNumDisplay();
 
             } else {
@@ -130,13 +139,18 @@ to the operator display value
     case target.matches("#equals"):
         if(a.display && b.display && op.display){
             solveProblem();
-            a.display = result;
+            a.display = result.display;
         }else{
             alert("invalid operation!")
             break;
         }
         updateNumDisplay()
         clearValues()       
+        break;
+
+    case target.matches("#clear"):
+        clearValues()
+        updateNumDisplay()
         break;
 
     default:
