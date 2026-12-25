@@ -1,6 +1,6 @@
 Here are some use cases (expectations about your project):
 
-1.  Your calculator is going to contain functions for all of the basic math operators you typically find on calculators, so start by creating functions for the following items and testing them in your browser’s console:
+1. [x] Your calculator is going to contain functions for all of the basic math operators you typically find on calculators, so start by creating functions for the following items and testing them in your browser’s console:
     
     *   add
         
@@ -12,9 +12,9 @@ Here are some use cases (expectations about your project):
         
 2.  A calculator operation will consist of a number, an operator, and another number. For example, 3 + 5. Create three variables, one for each part of the operation. You’ll use these variables to update your display later.
     
-3.  Create a new function operate that takes an operator and two numbers and then calls one of the above functions on the numbers.
+3. [x] Create a new function operate that takes an operator and two numbers and then calls one of the above functions on the numbers.
     
-4.  Create a basic HTML calculator with buttons for each digit and operator (including =).
+4. [x] Create a basic HTML calculator with buttons for each digit and operator (including =).
     
     *   Don’t worry about making them functional just yet.
         

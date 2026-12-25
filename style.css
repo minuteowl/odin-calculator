@@ -4,7 +4,7 @@ body{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 #content{
-    background-color: #666;
+    background-color: #444;
     width: 300px;
     margin: 24px auto;
     padding: 24px;
@@ -14,7 +14,7 @@ body{
 
 #results{
     background-color: #ccc;
-    border: 1px solid #333;
+    border: 1px solid #222;
     flex: 0;
     padding: 16px;
     min-height: 52px;
@@ -24,7 +24,7 @@ body{
     text-align: right;
 }
 
-#prev{
+#previous{
     font-size: 12pt;
     /*min-height: 16px;
     background-color: rgba(0, 0, 0, 0.284);*/
@@ -46,6 +46,10 @@ body{
 button{
     flex: 1;
     background-color: #eee;
-    border: 1px solid #333;
+    border: 1px solid #222;
     padding: 16px;
+}
+
+.operator,#equals{
+    background-color: #aaa;
 }
