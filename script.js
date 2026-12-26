@@ -156,8 +156,8 @@ document.addEventListener("keydown", e=>{
             keyTarget = document.querySelector('#backspace');
             break;  
 
-        case (e.key == "Delete"):
-            keyTarget = document.querySelector('#backspace');
+        case (e.key == "Delete") || (e.key.toUpperCase() == "C") || (e.key == "Escape"):
+            keyTarget = document.querySelector('#clear');
             break;  
 
         case numeric.includes(e.key):
