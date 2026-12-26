@@ -132,6 +132,13 @@ document.addEventListener("keydown", e=>{
     /*test case of setting up a custom event such that when a keyboard input is
     called, it behaves as if a user triggered the click event*/
     switch(true){
+
+        case numeric.includes(e.key):
+            keyTarget = document.querySelector('#d'+ e.key);
+            break;
+        case (e.key == "."):
+            keyTarget = document.querySelector('#decimal');
+            break;
         case (e.key == "+"):
             keyTarget = document.querySelector('#add');
             break;   
@@ -160,9 +167,7 @@ document.addEventListener("keydown", e=>{
             keyTarget = document.querySelector('#clear');
             break;  
 
-        case numeric.includes(e.key):
-            keyTarget = document.querySelector('#d'+ e.key);
-            break;
+ 
 
         default:
             return;
