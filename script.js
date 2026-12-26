@@ -99,6 +99,12 @@ function clearValues(){
 
 // EVENT LISTENERS
 
+document.addEventListener("keydown", e=>{
+    console.log(e.key)
+    e.preventDefault();
+
+})
+
 document.addEventListener("click", e => {
     let target = e.target;
     switch(true){
