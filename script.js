@@ -108,7 +108,7 @@ document.addEventListener("keydown", e=>{
     called, it behaves as if a user triggered the click event*/
     switch(true){
         case (e.key == "+"):
-            keyTarget = document.querySelector('#plus');
+            keyTarget = document.querySelector('#add');
             break;   
 
         case (e.key == "-"):
