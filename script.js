@@ -39,7 +39,9 @@ function multiply(a,b){
 function divide(a,b){
 
     if(b == 0){
-        alert("Cannot divide by zero!");
+        
+        warningDisplay.classList.add("alert");
+        warningDisplay.textContent = "Cannot divide by zero!";
         return;
     }
     else{
@@ -94,6 +96,29 @@ function clearValues(){
     op.display = "";
     aSelected = "true";
 }
+
+
+function backspace(){
+    /* 1. check which number we're currently on, a or b. If we're on b, then
+    first check if there's anything left in b display. If there is then keep
+    deleting characters off the end of b. If there are none, then we're deleting
+    the operator and we need to change our selected focus to a. If there's anything
+    left in a to delete, we can do so, but if there's nothing left, then alert the user
+    that there's nothing left to delete.
+    */
+    if (b.display){
+        b.display = b.display.slice(0,-1);
+    } else if(op.display){
+        aSelected = true;
+        op.display = ""
+    }else if(a.display){
+        a.display = a.display.slice(0,-1);
+    }else{
+        return;
+    }
+    return;
+}
+
 
 
 
@@ -165,10 +190,16 @@ document.addEventListener("click", e => {
             entry = "."
             decimalUsed = true;
           }else{
-            alert('Decimal used')
+            warningDisplay.classList.add("alert");
+            warningDisplay.textContent = "Decimal used already";
             break;
           }
-        }else{ entry = target.id.slice(1); }
+        }else{ 
+            entry = target.id.slice(1);
+
+            warningDisplay.classList.remove("alert");
+            warningDisplay.textContent = "";
+        }
 
         aSelected ? (a.display += entry) : (b.display += entry);
         updateNumDisplay();    
@@ -197,12 +228,16 @@ for a. If there's none, then ask for that first and break
                 updateNumDisplay();
 
             }else {
-                alert("Must enter a second number to perform operation");
+
+                warningDisplay.classList.add("alert");
+                warningDisplay.textContent = "Must enter a second number to perform operation";
                 break;
             }
         }else{
             if(!a.display){
-                alert("Must enter a number first to perform a new operation");
+
+                warningDisplay.classList.add("alert");
+                warningDisplay.textContent = "Must enter a number first to perform a new operation";
                 break;
             }
         }
@@ -220,7 +255,9 @@ for a. If there's none, then ask for that first and break
             solveProblem();
             a.display = result.display;
         }else{
-            alert("invalid operation!");
+
+            warningDisplay.classList.add("alert");
+            warningDisplay.textContent = "Invalid operation!";
             break;
         }
         updateNumDisplay();
@@ -246,29 +283,8 @@ for a. If there's none, then ask for that first and break
 
 // DOM MANIPULATION
 let currentDisplay = document.querySelector("#current");
+let warningDisplay = document.querySelector("#warning");
 
 function updateNumDisplay(){
     currentDisplay.textContent = `${a.display} ${op.display} ${b.display}`;
-}
-
-
-function backspace(){
-    /* 1. check which number we're currently on, a or b. If we're on b, then
-    first check if there's anything left in b display. If there is then keep
-    deleting characters off the end of b. If there are none, then we're deleting
-    the operator and we need to change our selected focus to a. If there's anything
-    left in a to delete, we can do so, but if there's nothing left, then alert the user
-    that there's nothing left to delete.
-    */
-    if (b.display){
-        b.display = b.display.slice(0,-1);
-    } else if(op.display){
-        aSelected = true;
-        op.display = ""
-    }else if(a.display){
-        a.display = a.display.slice(0,-1);
-    }else{
-        return;
-    }
-    return;
 }
