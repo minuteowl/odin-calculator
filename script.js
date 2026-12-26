@@ -100,9 +100,10 @@ function clearValues(){
 // EVENT LISTENERS
 
 document.addEventListener("keydown", e=>{
+    if(e.repeat){
+        return;
+    }
     console.log(e.key)
-    e.preventDefault();
-
 })
 
 document.addEventListener("click", e => {
