@@ -68,4 +68,4 @@ Here are some use cases (expectations about your project):
     
 * [x] Add a “backspace” button, so the user can undo their last input if they click the wrong number.
     
-* [ ] Add keyboard support!
+* [x] Add keyboard support!
