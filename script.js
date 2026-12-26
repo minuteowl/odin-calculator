@@ -98,17 +98,50 @@ function clearValues(){
 
 
 // EVENT LISTENERS
-let keyTarget = ""
+let keyTarget = "";
+let numeric = "0123456789";
 document.addEventListener("keydown", e=>{
     if(e.repeat){
         return;
     }
     /*test case of setting up a custom event such that when a keyboard input is
     called, it behaves as if a user triggered the click event*/
-    if(e.key == "*" || e.key == "x"){
-        keyTarget = document.querySelector('#multiply');
-    }else{
-        return;
+    switch(true){
+        case (e.key == "+"):
+            keyTarget = document.querySelector('#plus');
+            break;   
+
+        case (e.key == "-"):
+            keyTarget = document.querySelector('#subtract');
+            break;     
+
+        case (e.key == "*") || (e.key == "x"):
+            keyTarget = document.querySelector('#multiply');
+            break;        
+
+        case (e.key == "/"):
+            keyTarget = document.querySelector('#divide');
+            break;       
+
+        case (e.key == "Enter") || (e.key == "="):
+            keyTarget = document.querySelector('#equals');
+            break;  
+
+        case (e.key == "Backspace"):
+            keyTarget = document.querySelector('#backspace');
+            break;  
+
+        case (e.key == "Delete"):
+            keyTarget = document.querySelector('#backspace');
+            break;  
+
+        case numeric.includes(e.key):
+            keyTarget = document.querySelector('#d'+ e.key);
+            break;
+
+        default:
+            return;
+
     }
     console.log(e)
     keyTarget.click();
