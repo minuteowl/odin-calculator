@@ -144,8 +144,13 @@ document.addEventListener("keydown", e=>{
 
     }
     console.log(e)
-    keyTarget.click();
+    keyTarget.dispatchEvent(simulateClick);
 })
+
+const simulateClick = new MouseEvent("click", {
+    bubbles: true,
+    cancelable: true,
+});
 
 document.addEventListener("click", e => {
     let target = e.target;
