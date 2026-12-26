@@ -4,7 +4,7 @@ body{
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 #content{
-    width: 350px;
+    width: 360px;
     margin: 24px auto;
     display: flex;
     flex-direction: column;

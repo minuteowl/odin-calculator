@@ -3,7 +3,7 @@ let result = {display: "", output: null}
 let a = {display: "", input: null};
 let b = {display: "", input: null};
 let op = {display: "", input: null};
-let aSelected = true;
+let selectedNum = a;
 let decimalUsed = false;
 
 function roundResult(result,decimalPlaces){
@@ -94,7 +94,7 @@ function clearValues(){
     a.display = "";
     b.display = "";
     op.display = "";
-    aSelected = "true";
+    selectedNum = a;
 }
 
 
@@ -109,7 +109,7 @@ function backspace(){
     if (b.display){
         b.display = b.display.slice(0,-1);
     } else if(op.display){
-        aSelected = true;
+        selectedNum = a;
         op.display = ""
     }else if(a.display){
         a.display = a.display.slice(0,-1);
@@ -181,27 +181,28 @@ document.addEventListener("click", e => {
     let target = e.target;
     switch(true){
     case target.matches(".digit"):
-        let entry = "";
 // Digits only involve typing phase
-        if(target.id == "decimal"){
-          /*check if decimal has been hit before--making sure to reset value when
-          aSelected's state changes*/
-          if(!decimalUsed){
-            entry = "."
-            decimalUsed = true;
-          }else{
-            warningDisplay.classList.add("alert");
-            warningDisplay.textContent = "Decimal used already";
-            break;
-          }
-        }else{ 
-            entry = target.id.slice(1);
+        if(selectedNum.display.length <= 16){
+            let entry = "";
+            if(target.id == "decimal"){
+            /*check if decimal has been hit before--making sure to reset value when
+            selectedNum's state changes*/
+                if(!decimalUsed){
+                    entry = "."
+                    decimalUsed = true;
+                }else{
+                    warningDisplay.classList.add("alert");
+                    warningDisplay.textContent = "Decimal used already";
+                    break;
+                }
+            }else{ 
+                entry = target.id.slice(1);
 
-            warningDisplay.classList.remove("alert");
-            warningDisplay.textContent = "";
+                warningDisplay.classList.remove("alert");
+                warningDisplay.textContent = "";
+            }
+            selectedNum.display += entry;
         }
-
-        aSelected ? (a.display += entry) : (b.display += entry);
         updateNumDisplay();    
         break;
 
@@ -241,7 +242,7 @@ for a. If there's none, then ask for that first and break
                 break;
             }
         }
-        aSelected = false;
+        selectedNum = b;
         decimalUsed = false;
         op.display = target.textContent;
         op.input = target.id;
