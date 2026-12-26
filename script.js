@@ -98,12 +98,20 @@ function clearValues(){
 
 
 // EVENT LISTENERS
-
+let keyTarget = ""
 document.addEventListener("keydown", e=>{
     if(e.repeat){
         return;
     }
-    console.log(e.key)
+    /*test case of setting up a custom event such that when a keyboard input is
+    called, it behaves as if a user triggered the click event*/
+    if(e.key == "*" || e.key == "x"){
+        keyTarget = document.querySelector('#multiply');
+    }else{
+        return;
+    }
+    console.log(e)
+    keyTarget.click();
 })
 
 document.addEventListener("click", e => {
