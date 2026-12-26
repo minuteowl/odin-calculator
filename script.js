@@ -1,10 +1,9 @@
 //global variables
 let result = {display: "", output: null}
-let a = {display: "", input: null};
-let b = {display: "", input: null};
+let a = {display: "", input: null, decimalUsed: false};
+let b = {display: "", input: null, decimalUsed: false};
 let op = {display: "", input: null};
 let selectedNum = a;
-let decimalUsed = false;
 
 function roundResult(result,decimalPlaces){
     let roundingFactor = 10 ** decimalPlaces;
@@ -94,6 +93,8 @@ function clearValues(){
     a.display = "";
     b.display = "";
     op.display = "";
+    a.decimalUsed = false;
+    b.decimalUsed = false;
     selectedNum = a;
 }
 
@@ -192,9 +193,9 @@ document.addEventListener("click", e => {
             if(target.id == "decimal"){
             /*check if decimal has been hit before--making sure to reset value when
             selectedNum's state changes*/
-                if(!decimalUsed){
+                if(!selectedNum.decimalUsed){
                     entry = "."
-                    decimalUsed = true;
+                    selectedNum.decimalUsed = true;
                 }else{
                     warningDisplay.classList.add("alert");
                     warningDisplay.textContent = "Decimal used already";
@@ -248,7 +249,6 @@ for a. If there's none, then ask for that first and break
             }
         }
         selectedNum = b;
-        decimalUsed = false;
         op.display = target.textContent;
         op.input = target.id;
         updateNumDisplay();
