@@ -6,7 +6,7 @@ let op = {display: "", input: null};
 let selectedNum = a;
 
 function roundResult(result,decimalPlaces){
-    let roundingFactor = 10 ** decimalPlaces;
+    const roundingFactor = 10 ** decimalPlaces;
     return result = Math.round((result + Number.EPSILON) * roundingFactor) / roundingFactor;
 }
 
@@ -126,12 +126,12 @@ function backspace(){
 
 
 // EVENT LISTENERS
-let keyTarget = "";
-let numeric = "0123456789";
+const numeric = "0123456789";
 document.addEventListener("keydown", e=>{
     if(e.repeat){
         return;
     }
+    let keyTarget = "";
     /*test case of setting up a custom event such that when a keyboard input is
     called, it behaves as if a user triggered the click event*/
     switch(true){
@@ -186,7 +186,7 @@ const simulateClick = new MouseEvent("click", {
 });
 
 document.addEventListener("click", e => {
-    let target = e.target;
+    const target = e.target;
     switch(true){
     case target.matches(".digit"):
 // Digits only involve typing phase
@@ -290,8 +290,8 @@ for a. If there's none, then ask for that first and break
 
 
 // DOM MANIPULATION
-let currentDisplay = document.querySelector("#current");
-let warningDisplay = document.querySelector("#warning");
+const currentDisplay = document.querySelector("#current");
+const warningDisplay = document.querySelector("#warning");
 
 function updateNumDisplay(){
     currentDisplay.textContent = `${a.display} ${op.display} ${b.display}`;
