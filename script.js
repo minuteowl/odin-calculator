@@ -108,11 +108,13 @@ function backspace(){
     that there's nothing left to delete.
     */
     if (b.display){
+        (b.display.slice(-1) == ".") ? b.decimalUsed = false : b.decimalUsed = b.decimalUsed;
         b.display = b.display.slice(0,-1);
     } else if(op.display){
         selectedNum = a;
         op.display = ""
     }else if(a.display){
+        (a.display.slice(-1) == ".") ? a.decimalUsed = false : a.decimalUsed = a.decimalUsed;
         a.display = a.display.slice(0,-1);
     }else{
         return;
